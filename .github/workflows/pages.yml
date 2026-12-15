@@ -1,0 +1,47 @@
+name: Live demo
+
+# Builds the live demo (demo/ + dist/cache-stats-card.js, made-up sample data) and publishes it on GitHub Pages.
+# A ready-built copy of the demo is in docs/demo/ (open docs/demo/index.html through a local web server).
+# Manual only for now: the repository is private, and GitHub Pages goes live only after the repository is public.
+# Then add a push trigger on main (paths demo/**, dist/**, scripts/build_demo.py) if you like.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: Material Design Icons (only the icons the demo uses are published)
+        run: |
+          npm pack @mdi/js@7.4.47 --silent --pack-destination "$RUNNER_TEMP"
+          tar -xzf "$RUNNER_TEMP"/mdi-js-7.4.47.tgz -C "$RUNNER_TEMP"
+      - name: Build the demo site
+        run: python3 scripts/build_demo.py --mdi "$RUNNER_TEMP/package/mdi.js" --out _site
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    # GitHub Pages of a private repository needs a paid plan: publish once the repository is public
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,32 @@
+name: Validate
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "0 4 * * 1"
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Card checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Syntax check
+        run: node --check src/cache-stats-card.js
+      - name: Release checks, translations and dist up to date
+        run: python3 scripts/build.py --check
+
+  marketplace:
+    name: Marketplace validation (hacs/action)
+    # the Marketplace validation action (hacs/action) can only validate public repositories
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: hacs/action@main
+        with:
+          category: plugin

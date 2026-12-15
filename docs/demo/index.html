@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cache stats card – live demo with sample data</title>
+<meta name="description" content="Interactive demo of the Cache stats card for Home Assistant, with made-up sample data.">
+<link rel="icon" href="icon-light.png">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body>
+<header class="dk-head">
+  <img class="dk-logo" src="icon-light.png" alt="" width="48" height="48">
+  <div>
+    <h1>Cache stats card <span class="dk-ver">0.1.0</span></h1>
+    <p>Live demo of the Home Assistant dashboard card, running in your browser. <span class="dk-sample">Sample data</span></p>
+  </div>
+  <nav class="dk-tools">
+    <label><input type="checkbox" id="dark"> Dark</label>
+    <label>Language <select id="lang"><option value="en">English</option><option value="nl">Nederlands</option><option value="de">Deutsch</option><option value="fr">Français</option></select></label>
+    <a href="https://github.com/the-cyberspace/cache-stats-card">GitHub</a>
+  </nav>
+</header>
+<p class="dk-note">
+  <strong>Made-up sample data:</strong> the account, the numbers and the caches in this demo are fictional and are
+  generated in your browser. In Home Assistant the card reads the sensors of the
+  <a href="https://www.home-assistant.io/integrations/geocaching">Geocaching integration</a> and the history of the
+  total finds that Home Assistant keeps. The demo makes no requests to any other site.
+</p>
+<main class="dk-main">
+  <section class="dk-cards" id="cards"></section>
+  <aside class="dk-editor">
+    <h2>Card editor</h2>
+    <label class="dk-pick">Edit card <select id="pick"></select></label>
+    <div id="form"></div>
+    <h3>YAML</h3>
+    <pre id="yaml"></pre>
+    <p class="dk-small">A simple editor generated from the card's own form schema. In Home Assistant you get the full visual editor.</p>
+  </aside>
+</main>
+<footer class="dk-foot">Independent project, not affiliated with or endorsed by Geocaching HQ or Home Assistant.
+  <a href="https://www.geocaching.com/">Geocaching</a>® is a registered trademark of Groundspeak, Inc. DBA Geocaching.
+  <a href="https://github.com/the-cyberspace/cache-stats-card/blob/main/THIRD_PARTY_NOTICES.md">Licences</a></footer>
+<script src="mdi.js"></script>
+<script src="demo-kit.js"></script>
+<script src="demo.js"></script>
+</body>
+</html>
