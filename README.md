@@ -50,13 +50,14 @@ The card needs the **Geocaching integration** of Home Assistant: set that up fir
    so browsers load the new file:
 
 ```yaml
-url: /local/cache-stats-card.js?v=0.1.0
+url: /local/cache-stats-card.js?v=0.2.0
 type: module
 ```
 
 ## What the card shows
 
-- **Profile:** the account name, total finds, souvenirs, favourite points, hides and awarded favourite points.
+- **Profile:** the account name, total finds, souvenirs, favourite points, hides and the favourite points other
+  geocachers gave to your hides ("Favorites received", only shown when you have hides).
 - **Yearly goal:** a ring with your finds this year against a goal you choose, and a marker that shows where you
   should be today. The line next to it tells you whether you are ahead of or behind schedule.
 - **Next milestone:** 100, 500, 1000 … finds, with a progress bar and how many finds to go.
@@ -117,7 +118,9 @@ Colours follow your theme. Override the accent colour with `--cache-stats-accent
 The integration only gives the current total. The card works out the finds per period and per week from the history
 of that total that Home Assistant records. By default Home Assistant keeps 10 days of history, so right after you
 install the card the numbers for this month and this year start at the beginning of that history. A `*` marks those
-numbers, with a note below the card. Two ways to get full years:
+numbers, with one line below them that says from which date they count. The yearly goal then says "Counted from
+<date>", and the chart says "No finds since <date>" instead of claiming whole weeks without finds. Two ways to get
+full years:
 
 1. **Utility meters** on the total finds sensor (`cycle: yearly`, `monthly`, `weekly`, `daily`), set as
    `finds_*_entity`.
@@ -152,7 +155,7 @@ translation key of each sensor), so it works with renamed entities and in every 
 | Sensor (translation key) | Used for |
 |---|---|
 | Total finds (`find_count`) | Header, milestone, periods, chart. |
-| Total hides (`hide_count`), Total souvenirs (`souvenir_count`), Favorite points (`favorite_points`), Awarded favorite points (`awarded_favorite_points`) | Profile tiles. Some of these are hidden by default in Home Assistant; the card reads them anyway. |
+| Total hides (`hide_count`), Total souvenirs (`souvenir_count`), Favorite points (`favorite_points`), Awarded favorite points (`awarded_favorite_points`, the favorite points on your own caches) | Profile tiles. Some of these are hidden by default in Home Assistant; the card reads them anyway. |
 | Per tracked cache: Found date (`cache_found_date`), Favorite points (`cache_favorite_points`), Hidden date (`cache_hidden_date`) | Cache list. The cache name and owner come from the device of the cache. |
 
 The card itself makes **no network requests**: it reads states, and the history or statistics of one sensor

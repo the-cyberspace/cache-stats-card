@@ -8,7 +8,7 @@
  * Not affiliated with or endorsed by Geocaching HQ. MIT licence. No third-party code.
  */
 (() => {
-  const CSC_VERSION = "0.1.0";
+  const CSC_VERSION = "0.2.0";
   const TAG = "cache-stats-card";
   if (customElements.get(TAG)) return;
 
@@ -22,13 +22,14 @@
       name: "Cache stats",
       description: "Profile, yearly goal, milestones, finds per period and tracked caches from the Home Assistant Geocaching integration.",
       finds_one: "{n} find", finds_other: "{n} finds",
-      finds: "Finds", hides: "Hides", souvenirs: "Souvenirs", favorite_points: "Favorite points", awarded: "Awarded favorite points",
+      finds: "Finds", hides: "Hides", souvenirs: "Souvenirs", favorite_points: "Favorite points", awarded: "Favorites received", awarded_title: "Favorite points that others gave to your caches",
       year_goal: "Goal {y}", of_goal: "of {g}", ahead_one: "{n} find ahead of schedule", ahead_other: "{n} finds ahead of schedule",
       behind_one: "{n} find behind schedule", behind_other: "{n} finds behind schedule", on_track: "Right on schedule",
       goal_reached: "Goal reached", no_goal: "Set a yearly goal in the card options.",
       milestone: "Next milestone", to_go_one: "{n} to go", to_go_other: "{n} to go",
       today: "Today", week: "This week", month: "This month", year: "This year",
-      per_week: "Finds per week", week_of: "Week of {d}", since: "* History in Home Assistant starts on {d}.",
+      per_week: "Finds per week", week_of: "Week of {d}", since: "* Counted from {d}, when the history in Home Assistant starts.",
+      goal_since: "Counted from {d}", no_finds_since: "No finds since {d}.",
       no_history: "No history of the total finds yet.",
       no_finds_weeks_one: "No finds in the last week.", no_finds_weeks_other: "No finds in the last {n} weeks.",
       caches: "Tracked caches", found_on: "Found {d}", not_found: "Not found yet", hidden_on: "hidden {d}", by: "by {o}",
@@ -43,7 +44,7 @@
       f_finds_today_entity: "Finds today", f_finds_week_entity: "Finds this week", f_finds_month_entity: "Finds this month",
       f_finds_year_entity: "Finds this year", f_history_entity: "Sensor with long-term statistics of the total finds",
       f_entities: "Profile sensors (optional)", f_hide_count: "Total hides", f_souvenir_count: "Total souvenirs",
-      f_favorite_points: "Favorite points", f_awarded_favorite_points: "Awarded favorite points", f_language: "Language",
+      f_favorite_points: "Favorite points", f_awarded_favorite_points: "Favorite points received", f_language: "Language",
       auto: "Automatic",
       err_config: "Invalid configuration.", err_entity: "{k} must be an entity ID, for example sensor.total_finds.",
       err_number: "{k} must be a number of 0 or more.",
@@ -52,13 +53,14 @@
       name: "Cachestatistiek",
       description: "Profiel, jaardoel, mijlpalen, vondsten per periode en gevolgde caches uit de Geocaching-integratie van Home Assistant.",
       finds_one: "{n} vondst", finds_other: "{n} vondsten",
-      finds: "Vondsten", hides: "Verstopplekken", souvenirs: "Souvenirs", favorite_points: "Favorietenpunten", awarded: "Toegekende favorietenpunten",
+      finds: "Vondsten", hides: "Verstopplekken", souvenirs: "Souvenirs", favorite_points: "Favorietenpunten", awarded: "Ontvangen favorieten", awarded_title: "Favorietenpunten die anderen aan jouw caches gaven",
       year_goal: "Doel {y}", of_goal: "van {g}", ahead_one: "{n} vondst voor op schema", ahead_other: "{n} vondsten voor op schema",
       behind_one: "{n} vondst achter op schema", behind_other: "{n} vondsten achter op schema", on_track: "Precies op schema",
       goal_reached: "Doel gehaald", no_goal: "Stel een jaardoel in bij de kaartopties.",
       milestone: "Volgende mijlpaal", to_go_one: "nog {n}", to_go_other: "nog {n}",
       today: "Vandaag", week: "Deze week", month: "Deze maand", year: "Dit jaar",
-      per_week: "Vondsten per week", week_of: "Week van {d}", since: "* De geschiedenis in Home Assistant begint op {d}.",
+      per_week: "Vondsten per week", week_of: "Week van {d}", since: "* Telt vanaf {d}, het begin van de geschiedenis in Home Assistant.",
+      goal_since: "Telt vanaf {d}", no_finds_since: "Nog geen vondsten sinds {d}.",
       no_history: "Nog geen geschiedenis van het totaal aantal vondsten.",
       no_finds_weeks_one: "Geen vondsten in de afgelopen week.", no_finds_weeks_other: "Geen vondsten in de afgelopen {n} weken.",
       caches: "Gevolgde caches", found_on: "Gevonden {d}", not_found: "Nog niet gevonden", hidden_on: "verstopt {d}", by: "door {o}",
@@ -73,7 +75,7 @@
       f_finds_today_entity: "Vondsten vandaag", f_finds_week_entity: "Vondsten deze week", f_finds_month_entity: "Vondsten deze maand",
       f_finds_year_entity: "Vondsten dit jaar", f_history_entity: "Sensor met langetermijnstatistiek van het totaal aantal vondsten",
       f_entities: "Profielsensoren (optioneel)", f_hide_count: "Totaal aantal verstopplekken", f_souvenir_count: "Totaal aantal souvenirs",
-      f_favorite_points: "Favorietenpunten", f_awarded_favorite_points: "Toegekende favorietenpunten", f_language: "Taal",
+      f_favorite_points: "Favorietenpunten", f_awarded_favorite_points: "Ontvangen favorietenpunten", f_language: "Taal",
       auto: "Automatisch",
       err_config: "Ongeldige configuratie.", err_entity: "{k} moet een entiteit-ID zijn, bijvoorbeeld sensor.total_finds.",
       err_number: "{k} moet een getal van 0 of meer zijn.",
@@ -82,13 +84,14 @@
       name: "Cache-Statistik",
       description: "Profil, Jahresziel, Meilensteine, Funde pro Zeitraum und verfolgte Caches aus der Geocaching-Integration von Home Assistant.",
       finds_one: "{n} Fund", finds_other: "{n} Funde",
-      finds: "Funde", hides: "Verstecke", souvenirs: "Souvenirs", favorite_points: "Lieblingspunkte", awarded: "Vergebene Lieblingspunkte",
+      finds: "Funde", hides: "Verstecke", souvenirs: "Souvenirs", favorite_points: "Lieblingspunkte", awarded: "Erhaltene Favoriten", awarded_title: "Lieblingspunkte, die andere für deine Caches vergeben haben",
       year_goal: "Ziel {y}", of_goal: "von {g}", ahead_one: "{n} Fund vor dem Plan", ahead_other: "{n} Funde vor dem Plan",
       behind_one: "{n} Fund hinter dem Plan", behind_other: "{n} Funde hinter dem Plan", on_track: "Genau im Plan",
       goal_reached: "Ziel erreicht", no_goal: "Lege in den Kartenoptionen ein Jahresziel fest.",
       milestone: "Nächster Meilenstein", to_go_one: "noch {n}", to_go_other: "noch {n}",
       today: "Heute", week: "Diese Woche", month: "Dieser Monat", year: "Dieses Jahr",
-      per_week: "Funde pro Woche", week_of: "Woche vom {d}", since: "* Der Verlauf in Home Assistant beginnt am {d}.",
+      per_week: "Funde pro Woche", week_of: "Woche vom {d}", since: "* Gezählt ab {d}, dem Beginn des Verlaufs in Home Assistant.",
+      goal_since: "Gezählt ab {d}", no_finds_since: "Keine Funde seit {d}.",
       no_history: "Noch kein Verlauf der Funde gesamt.",
       no_finds_weeks_one: "Keine Funde in der letzten Woche.", no_finds_weeks_other: "Keine Funde in den letzten {n} Wochen.",
       caches: "Verfolgte Caches", found_on: "Gefunden am {d}", not_found: "Noch nicht gefunden", hidden_on: "versteckt am {d}", by: "von {o}",
@@ -103,7 +106,7 @@
       f_finds_today_entity: "Funde heute", f_finds_week_entity: "Funde diese Woche", f_finds_month_entity: "Funde diesen Monat",
       f_finds_year_entity: "Funde dieses Jahr", f_history_entity: "Sensor mit Langzeitstatistik der Funde gesamt",
       f_entities: "Profil-Sensoren (optional)", f_hide_count: "Verstecke gesamt", f_souvenir_count: "Souvenirs insgesamt",
-      f_favorite_points: "Lieblingspunkte", f_awarded_favorite_points: "Vergebene Lieblingspunkte", f_language: "Sprache",
+      f_favorite_points: "Lieblingspunkte", f_awarded_favorite_points: "Erhaltene Lieblingspunkte", f_language: "Sprache",
       auto: "Automatisch",
       err_config: "Ungültige Konfiguration.", err_entity: "{k} muss eine Entitäts-ID sein, zum Beispiel sensor.total_finds.",
       err_number: "{k} muss eine Zahl von 0 oder mehr sein.",
@@ -112,13 +115,14 @@
       name: "Statistiques de caches",
       description: "Profil, objectif annuel, paliers, découvertes par période et caches suivies depuis l’intégration Geocaching de Home Assistant.",
       finds_one: "{n} découverte", finds_other: "{n} découvertes",
-      finds: "Découvertes", hides: "Caches placées", souvenirs: "Souvenirs", favorite_points: "Points favoris", awarded: "Points favoris attribués",
+      finds: "Découvertes", hides: "Caches placées", souvenirs: "Souvenirs", favorite_points: "Points favoris", awarded: "Favoris reçus", awarded_title: "Points favoris que d’autres ont donnés à vos caches",
       year_goal: "Objectif {y}", of_goal: "sur {g}", ahead_one: "{n} découverte d’avance", ahead_other: "{n} découvertes d’avance",
       behind_one: "{n} découverte de retard", behind_other: "{n} découvertes de retard", on_track: "Pile dans les temps",
       goal_reached: "Objectif atteint", no_goal: "Définissez un objectif annuel dans les options de la carte.",
       milestone: "Prochain palier", to_go_one: "encore {n}", to_go_other: "encore {n}",
       today: "Aujourd’hui", week: "Cette semaine", month: "Ce mois-ci", year: "Cette année",
-      per_week: "Découvertes par semaine", week_of: "Semaine du {d}", since: "* L’historique dans Home Assistant commence le {d}.",
+      per_week: "Découvertes par semaine", week_of: "Semaine du {d}", since: "* Compté depuis le {d}, début de l’historique dans Home Assistant.",
+      goal_since: "Compté depuis le {d}", no_finds_since: "Aucune découverte depuis le {d}.",
       no_history: "Pas encore d’historique du total des découvertes.",
       no_finds_weeks_one: "Aucune découverte la semaine dernière.", no_finds_weeks_other: "Aucune découverte ces {n} dernières semaines.",
       caches: "Caches suivies", found_on: "Trouvée le {d}", not_found: "Pas encore trouvée", hidden_on: "placée le {d}", by: "par {o}",
@@ -133,7 +137,7 @@
       f_finds_today_entity: "Découvertes aujourd’hui", f_finds_week_entity: "Découvertes cette semaine", f_finds_month_entity: "Découvertes ce mois-ci",
       f_finds_year_entity: "Découvertes cette année", f_history_entity: "Capteur avec statistiques à long terme du total des découvertes",
       f_entities: "Capteurs du profil (facultatif)", f_hide_count: "Total des caches placées", f_souvenir_count: "Total des souvenirs",
-      f_favorite_points: "Points favoris", f_awarded_favorite_points: "Points favoris attribués", f_language: "Langue",
+      f_favorite_points: "Points favoris", f_awarded_favorite_points: "Points favoris reçus", f_language: "Langue",
       auto: "Automatique",
       err_config: "Configuration non valide.", err_entity: "{k} doit être un identifiant d’entité, par exemple sensor.total_finds.",
       err_number: "{k} doit être un nombre supérieur ou égal à 0.",
@@ -376,6 +380,13 @@
       return { v: Math.max(0, total - v0), partial };
     }
 
+    // first moment with a known total (start of the history in Home Assistant), as a short date
+    _since(l) {
+      if (!this._points.length) return null;
+      const t = new Date(this._points[0][0]);
+      return t.toLocaleDateString(l, { day: "numeric", month: "long", ...(t.getFullYear() !== new Date().getFullYear() ? { year: "numeric" } : {}) });
+    }
+
     _more(id) {
       if (!id) return;
       this.dispatchEvent(new CustomEvent("hass-more-info", { detail: { entityId: id }, bubbles: true, composed: true }));
@@ -410,11 +421,11 @@
         const ent = hass.entities && hass.entities[P.find_count];
         const dev = ent && ent.device_id && hass.devices ? hass.devices[ent.device_id] : null;
         const name = c.name || (dev && dev.name ? String(dev.name).replace(/^Geocaching\s+/i, "") : "") || (dev && dev.name_by_user) || tr(l, "name");
-        const stat = (key, icon, label) => {
+        const stat = (key, icon, label, title) => {
           const id = P[key];
           if (!id || !hass.states[id]) return "";
           const v = this._num(id);
-          return `<button class="stat" data-more="${esc(id)}" title="${esc(label)}"><ha-icon icon="${icon}"></ha-icon>
+          return `<button class="stat" data-more="${esc(id)}" title="${esc(title || label)}"><ha-icon icon="${icon}"></ha-icon>
             <span class="v">${v === null ? "–" : esc(fmt(l, v))}</span><span class="k">${esc(label)}</span></button>`;
         };
         parts.push(`<div class="head">
@@ -426,7 +437,7 @@
           ${stat("souvenir_count", "mdi:license", tr(l, "souvenirs"))}
           ${stat("favorite_points", "mdi:heart-outline", tr(l, "favorite_points"))}
           ${stat("hide_count", "mdi:eye-off-outline", tr(l, "hides"))}
-          ${stat("awarded_favorite_points", "mdi:heart", tr(l, "awarded"))}
+          ${this._num(P.hide_count) === 0 ? "" : stat("awarded_favorite_points", "mdi:heart", tr(l, "awarded"), tr(l, "awarded_title"))}
         </div>`);
       }
 
@@ -438,7 +449,7 @@
         month: this._period("finds_month_entity", new Date(nowD.getFullYear(), nowD.getMonth(), 1).getTime(), total),
         year: this._period("finds_year_entity", y0, total),
       };
-      let partialNote = false;
+      let partialNote = false, noteShown = false;
 
       // ---------- goal + milestone ----------
       const goal = c.year_goal_entity ? this._num(c.year_goal_entity) : Number(c.year_goal) || 0;
@@ -458,13 +469,14 @@
             const diff = Math.round(yf - expected);
             pace = yf >= goal ? tr(l, "goal_reached") : diff > 0 ? plural(l, "ahead", diff) : diff < 0 ? plural(l, "behind", -diff) : tr(l, "on_track");
           }
-          if (periods.year.partial) partialNote = true;
+          // history starts after 1 January: say from when it counts, instead of only an asterisk
+          if (yf !== null && periods.year.partial && this._since(l)) pace = tr(l, "goal_since", { d: this._since(l) });
           row.push(`<div class="goal">
             <svg viewBox="0 0 100 100" class="ring" role="img" aria-label="${esc(tr(l, "year_goal", { y: nowD.getFullYear() }))}: ${yf === null ? "–" : esc(fmt(l, yf))} / ${esc(fmt(l, goal))}">
               <circle cx="50" cy="50" r="${R}" class="track"></circle>
               ${pct > 0 ? `<circle cx="50" cy="50" r="${R}" class="bar" stroke-dasharray="${(pct * C).toFixed(2)} ${C.toFixed(2)}" transform="rotate(-90 50 50)"></circle>` : ""}
               <line class="pace" x1="${(50 + 35 * Math.cos(tick)).toFixed(2)}" y1="${(50 + 35 * Math.sin(tick)).toFixed(2)}" x2="${(50 + 49 * Math.cos(tick)).toFixed(2)}" y2="${(50 + 49 * Math.sin(tick)).toFixed(2)}"></line>
-              <text x="50" y="50" class="big">${yf === null ? "–" : esc(fmt(l, yf))}${periods.year.partial ? "*" : ""}</text>
+              <text x="50" y="50" class="big">${yf === null ? "–" : esc(fmt(l, yf))}</text>
               <text x="50" y="66" class="small">${esc(tr(l, "of_goal", { g: fmt(l, goal) }))}</text>
             </svg>
             <div class="glabel"><div class="t">${esc(tr(l, "year_goal", { y: nowD.getFullYear() }))}</div><div class="s">${esc(pace)}</div></div>
@@ -493,6 +505,10 @@
           return `<div class="per"><span class="pv">${p.v === null ? "–" : esc(fmt(l, p.v))}${p.partial ? "*" : ""}</span><span class="pk">${esc(tr(l, k))}</span></div>`;
         };
         side.push(`<div class="periods">${["today", "week", "month", "year"].map(cell).join("")}</div>`);
+        if (partialNote && this._since(l)) {
+          side.push(`<div class="note">${esc(tr(l, "since", { d: this._since(l) }))}</div>`);
+          noteShown = true;
+        }
       }
       if (side.length) row.push(`<div class="side">${side.join("")}</div>`);
       if (row.length) parts.push(`<div class="row">${row.join("")}</div>`);
@@ -510,8 +526,10 @@
           weeks.push({ t: ws, v });
         }
         if (this._points.length && !weeks.some((w) => w.v)) {
-          if (weeks.some((w) => w.v === null)) partialNote = true;
-          parts.push(`<div class="sect"><div class="sh">${esc(tr(l, "per_week"))}</div><div class="s">${esc(plural(l, "no_finds_weeks", n))}</div></div>`);
+          // history shorter than the chart: no false certainty about weeks without data
+          const short = this._points[0][0] > weeks[0].t.getTime();
+          const txt = short && this._since(l) ? tr(l, "no_finds_since", { d: this._since(l) }) : plural(l, "no_finds_weeks", n);
+          parts.push(`<div class="sect"><div class="sh">${esc(tr(l, "per_week"))}</div><div class="s">${esc(txt)}</div></div>`);
         } else if (this._points.length) {
           const max = Math.max(1, ...weeks.map((w) => w.v || 0));
           let lastMonth = -1;
@@ -535,9 +553,8 @@
           parts.push(`<div class="sect"><div class="sh">${esc(tr(l, "per_week"))}</div><div class="s">${esc(tr(l, "no_history"))}</div></div>`);
         }
       }
-      if (partialNote && this._points.length) {
-        const p0 = new Date(this._points[0][0]);
-        parts.push(`<div class="note">${esc(tr(l, "since", { d: p0.toLocaleDateString(l, { day: "numeric", month: "long", year: "numeric" }) }))}</div>`);
+      if (partialNote && !noteShown && this._since(l)) {
+        parts.push(`<div class="note">${esc(tr(l, "since", { d: this._since(l) }))}</div>`);
       }
 
       // ---------- tracked caches ----------
