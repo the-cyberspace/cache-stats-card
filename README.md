@@ -38,9 +38,13 @@ The card needs the **Geocaching integration** of Home Assistant: set that up fir
 
 ### Home Assistant Marketplace
 
-1. Open the Marketplace (Settings → Marketplace) and add `https://github.com/the-cyberspace/cache-stats-card` as a custom repository of type
-   **Dashboard** (adding a custom repository asks you to connect a GitHub account to the Marketplace first).
-2. Install **Cache stats card**. The Marketplace adds the dashboard resource for you. Reload the browser.
+1. Open **Settings → Marketplace**, search for **Cache stats card** and install it.
+   Until it is listed in the Marketplace catalog, add it from its link: select **Add from link** (top
+   right), paste `https://github.com/the-cyberspace/cache-stats-card` and select **Add**. The type is detected automatically. Adding from a
+   link asks you to connect a GitHub account to the Marketplace first (you enter a one-time code on GitHub).
+   The first time you open the Marketplace, it asks you to confirm that you understand the risks of community content.
+   The Marketplace adds the dashboard resource for you.
+2. Reload the browser.
 
 ### Manual
 
@@ -50,7 +54,7 @@ The card needs the **Geocaching integration** of Home Assistant: set that up fir
    so browsers load the new file:
 
 ```yaml
-url: /local/cache-stats-card.js?v=0.2.0
+url: /local/cache-stats-card.js?v=0.2.1
 type: module
 ```
 

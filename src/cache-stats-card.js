@@ -8,7 +8,7 @@
  * Not affiliated with or endorsed by Geocaching HQ. MIT licence. No third-party code.
  */
 (() => {
-  const CSC_VERSION = "0.2.0";
+  const CSC_VERSION = "0.2.1";
   const TAG = "cache-stats-card";
   if (customElements.get(TAG)) return;
 

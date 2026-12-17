@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.1 (2026-12-17)
+
+- The repository is public now: the live demo is on GitHub Pages and is rebuilt when the card changes and once a week.
+- README: installation from the Marketplace, also before the card is listed in the Marketplace catalog (Add from link).
+- No changes to the card itself.
+
 ## 0.2.0 (2026-12-16)
 
 - Short history: the yearly goal says "Counted from <date>" instead of only an asterisk, and the chart says "No finds
