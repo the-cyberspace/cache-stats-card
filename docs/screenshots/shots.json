@@ -1,0 +1,59 @@
+{
+  "resources": [
+    {
+      "url": "/local/cache-stats-card.js",
+      "type": "module"
+    }
+  ],
+  "init_js_from": "docs/screenshots/demo_hass.js",
+  "width": 640,
+  "shots": [
+    {
+      "name": "card",
+      "wait": 6,
+      "columns": 1,
+      "alt": "Cache stats card with made-up sample data",
+      "cards": [
+        {
+          "type": "custom:cache-stats-card",
+          "year_goal": 120
+        }
+      ]
+    },
+    {
+      "name": "goal-and-chart",
+      "wait": 6,
+      "columns": 1,
+      "alt": "Only the yearly goal, milestone, periods and 26 weeks",
+      "cards": [
+        {
+          "type": "custom:cache-stats-card",
+          "year_goal": 120,
+          "show_caches": false,
+          "show_profile": false,
+          "chart_weeks": 26
+        }
+      ]
+    },
+    {
+      "name": "card-editor",
+      "kind": "editor",
+      "wait": 8,
+      "height": 1100,
+      "alt": "The visual card editor",
+      "card": {
+        "type": "custom:cache-stats-card",
+        "year_goal": 120,
+        "show_profile": true,
+        "show_goal": true,
+        "show_milestone": true,
+        "show_periods": true,
+        "show_chart": true,
+        "show_caches": true,
+        "chart_weeks": 12,
+        "max_caches": 3
+      },
+      "width": 1200
+    }
+  ]
+}

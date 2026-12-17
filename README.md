@@ -23,7 +23,7 @@ integration into one calm overview of your caching.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/card-dark.png">
-  <img alt="Cache stats card with made-up sample data: profile with 546 finds, souvenirs, favourite points and hides; a yearly goal ring at 115 of 120; the next milestone 600 with 54 to go; finds today, this week, this month and this year; a bar chart of finds per week; and four tracked caches, two found and two not found yet" src="docs/images/card-light.png" width="520">
+  <img alt="Cache stats card with made-up sample data: a header with the account name and the total finds; souvenirs, favourite points, hides and favourites received; a yearly goal ring with the pace; the next milestone; finds today, this week, this month and this year; a bar chart of finds per week; and the tracked caches, found and not found yet" src="docs/images/card-light.png" width="520">
 </picture>
 
 > **Try it live in your browser (no install required):** the [live demo](https://the-cyberspace.github.io/cache-stats-card/)
@@ -78,6 +78,11 @@ shows only what the integration provides.
 
 ## Configuration
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/card-editor-dark.png">
+  <img alt="The visual card editor in Home Assistant: the total finds sensor, name, icon, yearly goal, the display switches and the optional sensors, with a live preview" src="docs/images/card-editor-light.png" width="720">
+</picture>
+
 The card appears in **Add card** as **Cache stats**. Without options it finds the sensors of the Geocaching
 integration by itself.
 
@@ -103,7 +108,8 @@ language: nl              # en, nl, de, fr; default: your Home Assistant languag
 | Option | Default | Description |
 |---|---|---|
 | `entity` | found automatically | The **Total finds** sensor of the Geocaching integration. Only needed with more than one account. |
-| `name` | account name | Name in the header. |
+| `name` | account name | Name in the header. Use `""` to hide the header row. |
+| `icon` | `mdi:map-marker-path` | Icon in the header. |
 | `year_goal` | `0` | Yearly goal in finds. `0` shows a hint instead of the ring. |
 | `year_goal_entity` | – | Take the goal from an entity (for example an `input_number`) instead. |
 | `show_profile`, `show_goal`, `show_milestone`, `show_periods`, `show_chart`, `show_caches` | `true` | Show or hide a part of the card. |
@@ -115,7 +121,7 @@ language: nl              # en, nl, de, fr; default: your Home Assistant languag
 | `entities` | found automatically | `hide_count`, `souvenir_count`, `favorite_points` and `awarded_favorite_points`: choose these profile sensors by hand. |
 | `language` | Home Assistant language | `en`, `nl`, `de` or `fr`. |
 
-Colours follow your theme. Override the accent colour with `--cache-stats-accent-color`.
+Colours follow your theme; see [Look and theming](#look-and-theming).
 
 ### Where the numbers per period come from
 
@@ -166,6 +172,18 @@ The card itself makes **no network requests**: it reads states, and the history 
 through Home Assistant's own WebSocket API (`history/history_during_period` and
 `recorder/statistics_during_period`), at most once an hour and when the total changes.
 
+## Look and theming
+
+The card follows the shared [card style](STYLE.md) of the cards of the-cyberspace: a standard Home Assistant card
+with only theme variables, so it works in every theme, light and dark. It has a header row with an icon, the same
+spacing and the same loading, error and empty states as the other cards, and one muted accent colour
+(`#4A5E94` in light mode, `#A3B2DE` in dark mode). Change the accent in your theme:
+
+```yaml
+my-theme:
+  cache-stats-accent-color: "#2E7D32"
+```
+
 ## Languages
 
 The card and its visual editor are available in English, Dutch (Nederlands), German (Deutsch) and French (Français).
@@ -188,8 +206,6 @@ fake `hass` object and made-up sample data. It is built from `demo/` and `dist/c
 The source is `src/cache-stats-card.js`. Run `python3 scripts/build.py` to copy it to `dist/` and check the version,
 the translations and that the card loads nothing itself. Releases are built by GitHub Actions from a `vX.Y.Z` tag and
 include `cache-stats-card.js` as a release asset.
-
-**How this card was made:** it was written with the help of AI (Claude) and reviewed and tested by the maintainer.
 
 ## Not affiliated
 

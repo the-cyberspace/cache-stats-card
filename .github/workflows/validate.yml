@@ -18,6 +18,8 @@ jobs:
           node-version: 22
       - name: Syntax check
         run: node --check src/cache-stats-card.js
+      - name: Tests (style contract)
+        run: node --test tests/*.test.mjs
       - name: Release checks, translations and dist up to date
         run: python3 scripts/build.py --check
 

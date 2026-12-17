@@ -8,7 +8,7 @@
  * Not affiliated with or endorsed by Geocaching HQ. MIT licence. No third-party code.
  */
 (() => {
-  const CSC_VERSION = "0.2.1";
+  const CSC_VERSION = "0.3.0";
   const TAG = "cache-stats-card";
   if (customElements.get(TAG)) return;
 
@@ -30,14 +30,14 @@
       today: "Today", week: "This week", month: "This month", year: "This year",
       per_week: "Finds per week", week_of: "Week of {d}", since: "* Counted from {d}, when the history in Home Assistant starts.",
       goal_since: "Counted from {d}", no_finds_since: "No finds since {d}.",
-      no_history: "No history of the total finds yet.",
+      no_history: "No history of the total finds yet.", loading: "Loading history…",
       no_finds_weeks_one: "No finds in the last week.", no_finds_weeks_other: "No finds in the last {n} weeks.",
       caches: "Tracked caches", found_on: "Found {d}", not_found: "Not found yet", hidden_on: "hidden {d}", by: "by {o}",
       no_caches: "No tracked caches. Add one in the Geocaching integration with “Add tracked cache”.",
       fav_one: "{n} favorite point", fav_other: "{n} favorite points",
       no_integration: "No Geocaching sensors found. Set up the Geocaching integration first, or choose the Total finds sensor in the card options.",
       not_found_entity: "Entity not found: {e}", unavailable: "unavailable",
-      f_entity: "Total finds sensor", f_name: "Name", f_year_goal: "Yearly goal (finds)", f_year_goal_entity: "Yearly goal from an entity",
+      f_entity: "Total finds sensor", f_name: "Name", f_icon: "Icon", f_year_goal: "Yearly goal (finds)", f_year_goal_entity: "Yearly goal from an entity",
       f_show_profile: "Show profile", f_show_goal: "Show yearly goal", f_show_milestone: "Show next milestone",
       f_show_periods: "Show finds per period", f_show_chart: "Show finds per week", f_show_caches: "Show tracked caches",
       f_chart_weeks: "Weeks in the chart", f_max_caches: "Maximum caches", f_periods: "Period sensors (optional)",
@@ -61,14 +61,14 @@
       today: "Vandaag", week: "Deze week", month: "Deze maand", year: "Dit jaar",
       per_week: "Vondsten per week", week_of: "Week van {d}", since: "* Telt vanaf {d}, het begin van de geschiedenis in Home Assistant.",
       goal_since: "Telt vanaf {d}", no_finds_since: "Nog geen vondsten sinds {d}.",
-      no_history: "Nog geen geschiedenis van het totaal aantal vondsten.",
+      no_history: "Nog geen geschiedenis van het totaal aantal vondsten.", loading: "Geschiedenis laden…",
       no_finds_weeks_one: "Geen vondsten in de afgelopen week.", no_finds_weeks_other: "Geen vondsten in de afgelopen {n} weken.",
       caches: "Gevolgde caches", found_on: "Gevonden {d}", not_found: "Nog niet gevonden", hidden_on: "verstopt {d}", by: "door {o}",
       no_caches: "Geen gevolgde caches. Voeg er een toe in de Geocaching-integratie met “Gevolgde cache toevoegen”.",
       fav_one: "{n} favorietenpunt", fav_other: "{n} favorietenpunten",
       no_integration: "Geen Geocaching-sensoren gevonden. Stel eerst de Geocaching-integratie in, of kies de sensor Totaal aantal vondsten bij de kaartopties.",
       not_found_entity: "Entiteit niet gevonden: {e}", unavailable: "niet beschikbaar",
-      f_entity: "Sensor totaal aantal vondsten", f_name: "Naam", f_year_goal: "Jaardoel (vondsten)", f_year_goal_entity: "Jaardoel uit een entiteit",
+      f_entity: "Sensor totaal aantal vondsten", f_name: "Naam", f_icon: "Icoon", f_year_goal: "Jaardoel (vondsten)", f_year_goal_entity: "Jaardoel uit een entiteit",
       f_show_profile: "Profiel tonen", f_show_goal: "Jaardoel tonen", f_show_milestone: "Volgende mijlpaal tonen",
       f_show_periods: "Vondsten per periode tonen", f_show_chart: "Vondsten per week tonen", f_show_caches: "Gevolgde caches tonen",
       f_chart_weeks: "Weken in de grafiek", f_max_caches: "Maximaal aantal caches", f_periods: "Periodesensoren (optioneel)",
@@ -92,14 +92,14 @@
       today: "Heute", week: "Diese Woche", month: "Dieser Monat", year: "Dieses Jahr",
       per_week: "Funde pro Woche", week_of: "Woche vom {d}", since: "* Gezählt ab {d}, dem Beginn des Verlaufs in Home Assistant.",
       goal_since: "Gezählt ab {d}", no_finds_since: "Keine Funde seit {d}.",
-      no_history: "Noch kein Verlauf der Funde gesamt.",
+      no_history: "Noch kein Verlauf der Funde gesamt.", loading: "Verlauf wird geladen…",
       no_finds_weeks_one: "Keine Funde in der letzten Woche.", no_finds_weeks_other: "Keine Funde in den letzten {n} Wochen.",
       caches: "Verfolgte Caches", found_on: "Gefunden am {d}", not_found: "Noch nicht gefunden", hidden_on: "versteckt am {d}", by: "von {o}",
       no_caches: "Keine verfolgten Caches. Füge in der Geocaching-Integration einen mit „Verfolgten Cache hinzufügen“ hinzu.",
       fav_one: "{n} Lieblingspunkt", fav_other: "{n} Lieblingspunkte",
       no_integration: "Keine Geocaching-Sensoren gefunden. Richte zuerst die Geocaching-Integration ein oder wähle in den Kartenoptionen den Sensor Funde gesamt.",
       not_found_entity: "Entität nicht gefunden: {e}", unavailable: "nicht verfügbar",
-      f_entity: "Sensor Funde gesamt", f_name: "Name", f_year_goal: "Jahresziel (Funde)", f_year_goal_entity: "Jahresziel aus einer Entität",
+      f_entity: "Sensor Funde gesamt", f_name: "Name", f_icon: "Symbol", f_year_goal: "Jahresziel (Funde)", f_year_goal_entity: "Jahresziel aus einer Entität",
       f_show_profile: "Profil anzeigen", f_show_goal: "Jahresziel anzeigen", f_show_milestone: "Nächsten Meilenstein anzeigen",
       f_show_periods: "Funde pro Zeitraum anzeigen", f_show_chart: "Funde pro Woche anzeigen", f_show_caches: "Verfolgte Caches anzeigen",
       f_chart_weeks: "Wochen im Diagramm", f_max_caches: "Maximale Anzahl Caches", f_periods: "Zeitraum-Sensoren (optional)",
@@ -123,14 +123,14 @@
       today: "Aujourd’hui", week: "Cette semaine", month: "Ce mois-ci", year: "Cette année",
       per_week: "Découvertes par semaine", week_of: "Semaine du {d}", since: "* Compté depuis le {d}, début de l’historique dans Home Assistant.",
       goal_since: "Compté depuis le {d}", no_finds_since: "Aucune découverte depuis le {d}.",
-      no_history: "Pas encore d’historique du total des découvertes.",
+      no_history: "Pas encore d’historique du total des découvertes.", loading: "Chargement de l’historique…",
       no_finds_weeks_one: "Aucune découverte la semaine dernière.", no_finds_weeks_other: "Aucune découverte ces {n} dernières semaines.",
       caches: "Caches suivies", found_on: "Trouvée le {d}", not_found: "Pas encore trouvée", hidden_on: "placée le {d}", by: "par {o}",
       no_caches: "Aucune cache suivie. Ajoutez-en une dans l’intégration Geocaching avec « Ajouter une cache suivie ».",
       fav_one: "{n} point favori", fav_other: "{n} points favoris",
       no_integration: "Aucun capteur Geocaching trouvé. Configurez d’abord l’intégration Geocaching, ou choisissez le capteur Total des découvertes dans les options de la carte.",
       not_found_entity: "Entité introuvable : {e}", unavailable: "indisponible",
-      f_entity: "Capteur total des découvertes", f_name: "Nom", f_year_goal: "Objectif annuel (découvertes)", f_year_goal_entity: "Objectif annuel depuis une entité",
+      f_entity: "Capteur total des découvertes", f_name: "Nom", f_icon: "Icône", f_year_goal: "Objectif annuel (découvertes)", f_year_goal_entity: "Objectif annuel depuis une entité",
       f_show_profile: "Afficher le profil", f_show_goal: "Afficher l’objectif annuel", f_show_milestone: "Afficher le prochain palier",
       f_show_periods: "Afficher les découvertes par période", f_show_chart: "Afficher les découvertes par semaine", f_show_caches: "Afficher les caches suivies",
       f_chart_weeks: "Semaines dans le graphique", f_max_caches: "Nombre maximal de caches", f_periods: "Capteurs de période (facultatif)",
@@ -205,6 +205,9 @@
   const startOfDay = (t) => { const d = new Date(t); d.setHours(0, 0, 0, 0); return d.getTime(); };
   const startOfWeek = (t, fd) => { const d = new Date(startOfDay(t)); d.setDate(d.getDate() - ((d.getDay() - fd + 7) % 7)); return d.getTime(); };
 
+  // one state line (STYLE.md section 6): kind "", "warning" or "error"; no icon = loading spinner
+  const msg = (kind, icon, text) => `<div class="tc-msg${kind ? " " + kind : ""}" role="${kind ? "alert" : "status"}">${icon ? `<ha-icon icon="${icon}"></ha-icon>` : `<ha-spinner size="small"></ha-spinner>`}<span>${esc(text)}</span></div>`;
+
   class CacheStatsCard extends HTMLElement {
     constructor() {
       super();
@@ -229,6 +232,7 @@
         schema: [
           ent("entity", geo),
           { name: "name", selector: { text: {} } },
+          { name: "icon", selector: { icon: {} } },
           { type: "grid", name: "", schema: [
             { name: "year_goal", selector: { number: { min: 0, max: 10000, step: 1, mode: "box" } } },
             ent("year_goal_entity", { domain: ["input_number", "number", "sensor"] }),
@@ -398,16 +402,27 @@
       return new Date(+m[1], +m[2] - 1, +m[3], 12).toLocaleDateString(l, { day: "numeric", month: "short", ...(withYear ? { year: "numeric" } : {}) });
     }
 
+    // header row (STYLE.md section 5): icon, account name, and the total as subtitle
+    _head(l, sub) {
+      const c = this._config, hass = this._hass, P = (this._d && this._d.profile) || {};
+      if (c.name === "") return "";
+      const ent = hass.entities && P.find_count && hass.entities[P.find_count];
+      const dev = ent && ent.device_id && hass.devices ? hass.devices[ent.device_id] : null;
+      const name = c.name || (dev && dev.name ? String(dev.name).replace(/^Geocaching\s+/i, "") : "") || (dev && dev.name_by_user) || tr(l, "name");
+      return `<div class="tc-head"><ha-icon class="tc-icon" icon="${esc(c.icon || "mdi:map-marker-path")}"></ha-icon>
+        <div class="tc-titles"><div class="tc-title">${esc(name)}</div>${sub ? `<div class="tc-sub">${sub}</div>` : ""}</div></div>`;
+    }
+
     _render() {
       const hass = this._hass, c = this._config, d = this._d;
       const l = lang(hass, c);
       const P = d.profile;
       if (!P.find_count) {
-        this.shadowRoot.innerHTML = `<style>${CSS}</style><ha-card><div class="msg">${esc(tr(l, "no_integration"))}</div></ha-card>`;
+        this.shadowRoot.innerHTML = `<style>${CSS}</style><ha-card>${this._head(l, "")}${msg("", "mdi:cog-outline", tr(l, "no_integration"))}</ha-card>`;
         return;
       }
       if (!hass.states[P.find_count]) {
-        this.shadowRoot.innerHTML = `<style>${CSS}</style><ha-card><div class="msg">${esc(tr(l, "not_found_entity", { e: P.find_count }))}</div></ha-card>`;
+        this.shadowRoot.innerHTML = `<style>${CSS}</style><ha-card>${this._head(l, "")}${msg("warning", "mdi:alert-circle-outline", tr(l, "not_found_entity", { e: P.find_count }))}</ha-card>`;
         return;
       }
       const total = this._num(P.find_count);
@@ -418,9 +433,6 @@
 
       // ---------- profile ----------
       if (c.show_profile) {
-        const ent = hass.entities && hass.entities[P.find_count];
-        const dev = ent && ent.device_id && hass.devices ? hass.devices[ent.device_id] : null;
-        const name = c.name || (dev && dev.name ? String(dev.name).replace(/^Geocaching\s+/i, "") : "") || (dev && dev.name_by_user) || tr(l, "name");
         const stat = (key, icon, label, title) => {
           const id = P[key];
           if (!id || !hass.states[id]) return "";
@@ -428,12 +440,8 @@
           return `<button class="stat" data-more="${esc(id)}" title="${esc(title || label)}"><ha-icon icon="${icon}"></ha-icon>
             <span class="v">${v === null ? "–" : esc(fmt(l, v))}</span><span class="k">${esc(label)}</span></button>`;
         };
-        parts.push(`<div class="head">
-          <div class="avatar" aria-hidden="true"><ha-icon icon="mdi:map-marker-path"></ha-icon></div>
-          <div class="who"><div class="name">${esc(name)}</div>
-            <button class="total" data-more="${esc(P.find_count)}">${total === null ? esc(tr(l, "unavailable")) : esc(plural(l, "finds", total))}</button></div>
-        </div>
-        <div class="stats">
+        parts.push(this._head(l, `<button class="total" data-more="${esc(P.find_count)}">${total === null ? esc(tr(l, "unavailable")) : esc(plural(l, "finds", total))}</button>`));
+        parts.push(`<div class="stats">
           ${stat("souvenir_count", "mdi:license", tr(l, "souvenirs"))}
           ${stat("favorite_points", "mdi:heart-outline", tr(l, "favorite_points"))}
           ${stat("hide_count", "mdi:eye-off-outline", tr(l, "hides"))}
@@ -548,9 +556,9 @@
           }).join("");
           if (weeks.some((w) => w.v === null)) partialNote = true;
           parts.push(`<div class="sect"><div class="sh">${esc(tr(l, "per_week"))}</div>
-            <div class="chart" role="img" aria-label="${esc(tr(l, "per_week"))}" style="--n:${n}"><div class="bars">${cols}</div><div class="axis">${axis}</div></div></div>`);
-        } else if (this._histAt) {
-          parts.push(`<div class="sect"><div class="sh">${esc(tr(l, "per_week"))}</div><div class="s">${esc(tr(l, "no_history"))}</div></div>`);
+            <div class="tc-chart chart" role="img" aria-label="${esc(tr(l, "per_week"))}" style="--n:${n}"><div class="bars">${cols}</div><div class="axis">${axis}</div></div></div>`);
+        } else {
+          parts.push(`<div class="sect"><div class="sh">${esc(tr(l, "per_week"))}</div>${this._histAt ? msg("", "mdi:information-outline", tr(l, "no_history")) : msg("", "", tr(l, "loading"))}</div>`);
         }
       }
       if (partialNote && !noteShown && this._since(l)) {
@@ -575,81 +583,106 @@
             <span class="cr"><span class="cst">${esc(r.found ? tr(l, "found_on", { d: r.found }) : tr(l, "not_found"))}</span>
               ${r.fav !== null ? `<span class="cfav" title="${esc(plural(l, "fav", r.fav))}"><ha-icon icon="mdi:star-check"></ha-icon>${esc(fmt(l, r.fav))}</span>` : ""}</span>
           </button>`).join("");
-        parts.push(`<div class="sect"><div class="sh">${esc(tr(l, "caches"))}</div>${list || `<div class="s">${esc(tr(l, "no_caches"))}</div>`}</div>`);
+        parts.push(`<div class="sect"><div class="sh">${esc(tr(l, "caches"))}</div>${list || msg("", "mdi:information-outline", tr(l, "no_caches"))}</div>`);
       }
 
-      this.shadowRoot.innerHTML = `<style>${CSS}</style><ha-card><div class="wrap" lang="${l}">${parts.join("")}</div></ha-card>`;
+      this.shadowRoot.innerHTML = `<style>${CSS}</style><ha-card lang="${l}">${parts.join("")}</ha-card>`;
       this.shadowRoot.querySelectorAll("[data-more]").forEach((el) => el.addEventListener("click", () => this._more(el.dataset.more)));
     }
   }
 
   const CSS = `
-    :host { --csc-accent: var(--cache-stats-accent-color, var(--primary-color, #03a9f4)); display: block; }
-    ha-card { overflow: hidden; }
-    .wrap { container: csc / inline-size; padding: 16px; display: flex; flex-direction: column; gap: 14px; }
-    .msg { padding: 16px; color: var(--secondary-text-color); }
+    :host { display: block; --tc-accent: var(--cache-stats-accent-color, light-dark(#4A5E94, #A3B2DE)); }
+    /* tc-style 1: shared card style, see STYLE.md (keep identical in every card) */
+    ha-card { box-sizing: border-box; height: 100%; overflow: hidden; padding: var(--ha-space-4, 16px); display: flex; flex-direction: column; gap: var(--ha-space-3, 12px); }
+    .tc-head { display: flex; align-items: center; gap: var(--ha-space-3, 12px); min-width: 0; flex-wrap: wrap; }
+    .tc-icon { flex: none; width: 36px; height: 36px; border-radius: var(--ha-border-radius-pill, 9999px); display: inline-flex; align-items: center; justify-content: center; color: var(--tc-accent); background: color-mix(in srgb, var(--tc-accent) 20%, transparent); --mdc-icon-size: 24px; }
+    .tc-titles { flex: 1 1 160px; min-width: 0; display: flex; flex-direction: column; }
+    .tc-title { font-size: var(--ha-font-size-l, 16px); font-weight: var(--ha-font-weight-medium, 500); line-height: var(--ha-line-height-condensed, 1.2); color: var(--primary-text-color); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .tc-sub { font-size: var(--ha-font-size-s, 12px); line-height: var(--ha-line-height-condensed, 1.2); color: var(--secondary-text-color); margin-top: 2px; overflow-wrap: anywhere; }
+    .tc-aside { display: flex; align-items: center; gap: var(--ha-space-2, 8px); flex-wrap: wrap; margin-left: auto; }
+    .tc-msg { display: flex; align-items: center; gap: var(--ha-space-2, 8px); padding: var(--ha-space-2, 8px) 0; font-size: var(--ha-font-size-m, 14px); line-height: var(--ha-line-height-normal, 1.6); color: var(--secondary-text-color); }
+    .tc-msg > ha-icon { flex: none; --mdc-icon-size: 24px; color: var(--secondary-text-color); }
+    .tc-msg.warning > ha-icon { color: var(--warning-color, #ffa600); }
+    .tc-msg.error > ha-icon { color: var(--error-color, #db4437); }
+    .tc-msg > ha-spinner { flex: none; --ha-spinner-indicator-color: var(--tc-accent); }
+    .tc-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tc-btn { display: inline-flex; align-items: center; justify-content: center; gap: 4px; height: 32px; min-width: 32px; box-sizing: border-box; padding: 0 12px; border-radius: var(--ha-border-radius-pill, 9999px); border: 1px solid var(--divider-color); background: none; color: var(--primary-text-color); font: inherit; font-size: var(--ha-font-size-s, 12px); cursor: pointer; }
+    .tc-btn[aria-pressed="true"], .tc-btn[aria-selected="true"] { background: color-mix(in srgb, var(--tc-accent) 20%, transparent); border-color: color-mix(in srgb, var(--tc-accent) 60%, transparent); }
+    .tc-btn > ha-icon { --mdc-icon-size: 18px; pointer-events: none; }
+    :is(button, a, input, [tabindex]):focus-visible { outline: 2px solid var(--tc-accent); outline-offset: 2px; }
+    .tc-chart { position: relative; }
+    .tc-chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+    .tc-chart svg text { font-family: inherit; font-size: 11px; fill: var(--secondary-text-color); }
+    .tc-grid { stroke: var(--divider-color); stroke-width: 1; }
+    .tc-mark { stroke: var(--secondary-text-color); stroke-width: 1; stroke-dasharray: 4 3; }
+    .tc-line { fill: none; stroke: var(--tc-accent); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+    .tc-line.forecast { stroke-dasharray: 6 4; }
+    .tc-cursor { stroke: var(--secondary-text-color); stroke-width: 1; }
+    .tc-tip { font-size: var(--ha-font-size-s, 12px); padding: 4px 8px; border-radius: var(--ha-border-radius-md, 8px); background: var(--card-background-color, #fff); color: var(--primary-text-color); border: 1px solid var(--divider-color); white-space: nowrap; pointer-events: none; }
+    .tc-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: var(--ha-font-size-s, 12px); color: var(--secondary-text-color); }
+    .tc-legend i { display: inline-block; width: 16px; height: 8px; border-radius: 2px; margin-right: 6px; vertical-align: middle; background: var(--tc-accent); }
+    .tc-legend i.line { height: 0; border-radius: 0; background: none; border-top: 2px solid var(--tc-accent); }
+    .tc-legend i.dash { border-top-style: dashed; }
+    .tc-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px var(--ha-space-2, 8px); font-size: var(--ha-font-size-xs, 10px); line-height: 1.4; color: var(--secondary-text-color); }
+    .tc-foot a, .tc-foot button { color: inherit; font: inherit; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 50%, transparent); background: none; border: 0; padding: 0; cursor: pointer; }
+    /* tc-style 1 end */
+    ha-card { container: csc / inline-size; }
     button { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; text-align: inherit; cursor: pointer; }
-    button:focus-visible { outline: 2px solid var(--csc-accent); outline-offset: 2px; border-radius: 6px; }
-    .head { display: flex; align-items: center; gap: 12px; }
-    .avatar { flex: none; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center;
-      background: color-mix(in srgb, var(--csc-accent) 16%, transparent); color: var(--csc-accent); }
-    .avatar ha-icon { --mdc-icon-size: 26px; }
-    .who { min-width: 0; }
-    .name { font-size: 1.25rem; font-weight: var(--ha-font-weight-medium, 500); line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .total { color: var(--secondary-text-color); font-size: 0.95rem; }
+    .total { color: inherit; font-size: inherit; }
     .stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
     @container csc (min-width: 560px) { .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
     .stats:empty { display: none; }
     .stat { display: grid; align-content: center; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 8px; align-items: center;
-      padding: 8px 10px; border-radius: 10px; background: var(--secondary-background-color, rgba(127,127,127,0.08)); min-width: 0; }
-    .stat ha-icon { grid-row: span 2; color: var(--csc-accent); --mdc-icon-size: 22px; }
-    .stat .v { font-size: 1.1rem; font-weight: var(--ha-font-weight-medium, 500); line-height: 1.2; }
-    .stat .k { font-size: 0.75rem; color: var(--secondary-text-color); line-height: 1.2; hyphens: auto; overflow-wrap: anywhere; }
+      padding: 8px 10px; border-radius: var(--ha-border-radius-lg, 12px); background: var(--secondary-background-color, rgba(127,127,127,0.08)); min-width: 0; }
+    .stat ha-icon { grid-row: span 2; color: var(--tc-accent); --mdc-icon-size: 22px; }
+    .stat .v { font-size: var(--ha-font-size-l, 16px); font-variant-numeric: tabular-nums; font-weight: var(--ha-font-weight-medium, 500); line-height: 1.2; }
+    .stat .k { font-size: var(--ha-font-size-s, 12px); color: var(--secondary-text-color); line-height: 1.2; hyphens: auto; overflow-wrap: anywhere; }
     .stat > span { min-width: 0; }
     .row { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
     .goal { display: flex; align-items: center; gap: 12px; flex: 1 1 200px; }
     .ring { width: 112px; height: 112px; flex: none; }
     .ring .track { fill: none; stroke: var(--divider-color, rgba(127,127,127,0.25)); stroke-width: 9; }
-    .ring .bar { fill: none; stroke: var(--csc-accent); stroke-width: 9; stroke-linecap: round; }
+    .ring .bar { fill: none; stroke: var(--tc-accent); stroke-width: 9; stroke-linecap: round; }
     .ring .pace { stroke: var(--primary-text-color); stroke-width: 2; stroke-linecap: round; opacity: 0.55; }
     .ring text { text-anchor: middle; fill: var(--primary-text-color); }
     .ring .big { font-size: 22px; font-weight: 500; dominant-baseline: middle; }
     .ring .small { font-size: 10px; fill: var(--secondary-text-color); }
     .glabel .t, .sh { font-weight: var(--ha-font-weight-medium, 500); }
-    .s, .note { color: var(--secondary-text-color); font-size: 0.85rem; }
-    .note { font-size: 0.75rem; margin-top: -6px; }
+    .s, .note { color: var(--secondary-text-color); font-size: var(--ha-font-size-m, 14px); }
+    .note { font-size: var(--ha-font-size-s, 12px); margin-top: -6px; }
     .nogoal { padding: 4px 0; }
     .side { flex: 1 1 220px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
     .mrow { display: flex; align-items: center; gap: 6px; }
-    .mrow ha-icon { color: var(--csc-accent); --mdc-icon-size: 20px; }
+    .mrow ha-icon { color: var(--tc-accent); --mdc-icon-size: 20px; }
     .mrow .t { flex: 1; }
     .mv { font-weight: var(--ha-font-weight-medium, 500); }
     .pbar { height: 8px; border-radius: 4px; background: var(--divider-color, rgba(127,127,127,0.25)); overflow: hidden; margin: 6px 0 4px; }
-    .pbar span { display: block; height: 100%; background: var(--csc-accent); border-radius: 4px; }
+    .pbar span { display: block; height: 100%; background: var(--tc-accent); border-radius: 4px; }
     .periods { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
-    .per { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 6px 2px; border-radius: 8px;
+    .per { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 6px 2px; border-radius: var(--ha-border-radius-md, 8px);
       background: var(--secondary-background-color, rgba(127,127,127,0.08)); }
-    .pv { font-size: 1.1rem; font-weight: var(--ha-font-weight-medium, 500); }
-    .pk { font-size: 0.7rem; color: var(--secondary-text-color); line-height: 1.2; }
-    .sect { display: flex; flex-direction: column; gap: 6px; }
+    .pv { font-size: var(--ha-font-size-l, 16px); font-variant-numeric: tabular-nums; font-weight: var(--ha-font-weight-medium, 500); }
+    .pk { font-size: var(--ha-font-size-xs, 10px); color: var(--secondary-text-color); line-height: 1.2; }
+    .sect { display: flex; flex-direction: column; gap: var(--ha-space-2, 8px); }
     .chart { display: flex; flex-direction: column; gap: 4px; }
     .bars { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 3px; height: 96px; align-items: end;
       border-bottom: 1px solid var(--divider-color, rgba(127,127,127,0.3)); padding-top: 14px; }
     .col { position: relative; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
-    .col > span:last-child { display: block; width: 72%; max-width: 28px; border-radius: 3px 3px 0 0; }
-    .col .b { background: var(--csc-accent); }
+    .col > span:last-child { display: block; width: 72%; max-width: 28px; border-radius: 2px 2px 0 0; }
+    .col .b { background: var(--tc-accent); }
     .col .zero, .col .nodata { background: var(--divider-color, rgba(127,127,127,0.3)); }
     .col .nodata { opacity: 0.5; }
-    .bv { font-size: 0.7rem; line-height: 1; color: var(--secondary-text-color); margin-bottom: 2px; }
-    .axis { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 3px; font-size: 0.7rem; color: var(--secondary-text-color); }
+    .bv { font-size: 11px; line-height: 1; color: var(--secondary-text-color); margin-bottom: 2px; }
+    .axis { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 3px; font-size: 11px; color: var(--secondary-text-color); }
     .axis span { white-space: nowrap; overflow: visible; }
     .cache { display: flex; align-items: center; gap: 10px; padding: 8px 4px; border-top: 1px solid var(--divider-color, rgba(127,127,127,0.2)); width: 100%; }
     .cache ha-icon { color: var(--secondary-text-color); flex: none; }
-    .cache.found > ha-icon { color: var(--csc-accent); }
+    .cache.found > ha-icon { color: var(--tc-accent); }
     .cn { display: flex; flex-direction: column; min-width: 0; flex: 1; }
     .cname { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .cmeta { font-size: 0.75rem; color: var(--secondary-text-color); }
-    .cr { display: flex; flex-direction: column; align-items: flex-end; flex: none; font-size: 0.8rem; }
+    .cmeta { font-size: var(--ha-font-size-s, 12px); color: var(--secondary-text-color); }
+    .cr { display: flex; flex-direction: column; align-items: flex-end; flex: none; font-size: var(--ha-font-size-s, 12px); }
     .cst { color: var(--secondary-text-color); }
     .found .cst { color: var(--primary-text-color); }
     .cfav { display: inline-flex; align-items: center; gap: 2px; color: var(--secondary-text-color); }
@@ -668,5 +701,5 @@
       documentationURL: "https://github.com/the-cyberspace/cache-stats-card",
     });
   }
-  console.info(`%c CACHE-STATS-CARD %c ${CSC_VERSION} `, "color:#fff;background:#4a5e94;font-weight:700", "color:#4a5e94;background:#fff");
+  console.info(`%c CACHE-STATS-CARD %c ${CSC_VERSION} `, "color:#fff;background:#4A5E94;font-weight:700", "color:#4A5E94;background:#fff");
 })();
