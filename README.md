@@ -17,14 +17,24 @@
 [![Last commit](https://img.shields.io/github/last-commit/the-cyberspace/cache-stats-card?label=last%20commit)](https://github.com/the-cyberspace/cache-stats-card/commits/main)
 [![Open issues](https://img.shields.io/github/issues/the-cyberspace/cache-stats-card?label=open%20issues)](https://github.com/the-cyberspace/cache-stats-card/issues)
 
-A Home Assistant dashboard card for the built-in
-[Geocaching integration](https://www.home-assistant.io/integrations/geocaching). It turns the sensors of that
-integration into one calm overview of your caching.
-
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/card-dark.png">
   <img alt="Cache stats card with made-up sample data: a header with the account name and the total finds; souvenirs, favourite points, hides and favourites received; a yearly goal ring with the pace; the next milestone; finds today, this week, this month and this year; a bar chart of finds per week; and the tracked caches, found and not found yet" src="docs/images/card-light.png" width="520">
 </picture>
+
+*Example dashboard: the card with made-up sample data (the account, the numbers and the caches are fictional).*
+
+**See it in action.** Screenshot from a clean Home Assistant 2026.12 test instance, with made-up sample data:
+the visual card editor with a live preview. The card appears in **Add card** as **Cache stats**.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/card-editor-dark.png">
+  <img alt="The visual card editor in Home Assistant: the total finds sensor, name, icon, yearly goal, the display switches and the optional sensors, with a live preview" src="docs/images/card-editor-light.png" width="560">
+</picture>
+
+A Home Assistant dashboard card for the built-in
+[Geocaching integration](https://www.home-assistant.io/integrations/geocaching). It turns the sensors of that
+integration into one calm overview of your caching.
 
 > **Try it live in your browser (no install required):** the [live demo](https://the-cyberspace.github.io/cache-stats-card/)
 > runs the real card with made-up sample data, in light and dark mode, in four languages, with a simple card editor.
@@ -77,11 +87,6 @@ visual editor.
 shows only what the integration provides.
 
 ## Configuration
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/card-editor-dark.png">
-  <img alt="The visual card editor in Home Assistant: the total finds sensor, name, icon, yearly goal, the display switches and the optional sensors, with a live preview" src="docs/images/card-editor-light.png" width="720">
-</picture>
 
 The card appears in **Add card** as **Cache stats**. Without options it finds the sensors of the Geocaching
 integration by itself.
