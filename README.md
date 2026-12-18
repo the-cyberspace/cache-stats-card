@@ -64,7 +64,7 @@ The card needs the **Geocaching integration** of Home Assistant: set that up fir
    so browsers load the new file:
 
 ```yaml
-url: /local/cache-stats-card.js?v=0.2.1
+url: /local/cache-stats-card.js?v=0.3.1
 type: module
 ```
 
