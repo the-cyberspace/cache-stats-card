@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Accessibility: the milestone progress bar has a name for screen readers, and the small labels on the tiles
+  (totals and periods) have enough contrast (at least 4.5:1) in the default light and dark theme.
+- Live demo: room for the cards is kept while the demo loads, so the page no longer jumps (layout shift).
+
 ## 0.3.1 (2026-12-18)
 
 - Documentation only (the card itself only gets the new version number): the README follows the same layout as the

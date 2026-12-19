@@ -502,7 +502,7 @@
         side.push(`<div class="mile">
           <div class="mrow"><ha-icon icon="mdi:trophy-outline"></ha-icon><span class="t">${esc(tr(l, "milestone"))}</span>
             <span class="mv">${esc(fmt(l, next))}</span></div>
-          <div class="pbar" role="progressbar" aria-valuemin="${prev}" aria-valuemax="${next}" aria-valuenow="${total}"><span style="width:${(pct * 100).toFixed(1)}%"></span></div>
+          <div class="pbar" role="progressbar" aria-label="${esc(tr(l, "milestone"))}" aria-valuemin="${prev}" aria-valuemax="${next}" aria-valuenow="${total}"><span style="width:${(pct * 100).toFixed(1)}%"></span></div>
           <div class="s">${esc(plural(l, "to_go", next - total))}</div>
         </div>`);
       }
@@ -627,7 +627,9 @@
     .tc-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px var(--ha-space-2, 8px); font-size: var(--ha-font-size-xs, 10px); line-height: 1.4; color: var(--secondary-text-color); }
     .tc-foot a, .tc-foot button { color: inherit; font: inherit; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 50%, transparent); background: none; border: 0; padding: 0; cursor: pointer; }
     /* tc-style 1 end */
-    ha-card { container: csc / inline-size; }
+    ha-card { container: csc / inline-size;
+      /* labels on tiles: --secondary-text-color on --secondary-background-color is below 4.5:1 in the default theme */
+      --tc-tile-muted: color-mix(in srgb, var(--primary-text-color) 75%, var(--secondary-background-color, transparent)); }
     button { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; text-align: inherit; cursor: pointer; }
     .total { color: inherit; font-size: inherit; }
     .stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
@@ -637,7 +639,7 @@
       padding: 8px 10px; border-radius: var(--ha-border-radius-lg, 12px); background: var(--secondary-background-color, rgba(127,127,127,0.08)); min-width: 0; }
     .stat ha-icon { grid-row: span 2; color: var(--tc-accent); --mdc-icon-size: 22px; }
     .stat .v { font-size: var(--ha-font-size-l, 16px); font-variant-numeric: tabular-nums; font-weight: var(--ha-font-weight-medium, 500); line-height: 1.2; }
-    .stat .k { font-size: var(--ha-font-size-s, 12px); color: var(--secondary-text-color); line-height: 1.2; hyphens: auto; overflow-wrap: anywhere; }
+    .stat .k { font-size: var(--ha-font-size-s, 12px); color: var(--tc-tile-muted); line-height: 1.2; hyphens: auto; overflow-wrap: anywhere; }
     .stat > span { min-width: 0; }
     .row { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
     .goal { display: flex; align-items: center; gap: 12px; flex: 1 1 200px; }
@@ -663,7 +665,7 @@
     .per { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 6px 2px; border-radius: var(--ha-border-radius-md, 8px);
       background: var(--secondary-background-color, rgba(127,127,127,0.08)); }
     .pv { font-size: var(--ha-font-size-l, 16px); font-variant-numeric: tabular-nums; font-weight: var(--ha-font-weight-medium, 500); }
-    .pk { font-size: var(--ha-font-size-xs, 10px); color: var(--secondary-text-color); line-height: 1.2; }
+    .pk { font-size: var(--ha-font-size-xs, 10px); color: var(--tc-tile-muted); line-height: 1.2; }
     .sect { display: flex; flex-direction: column; gap: var(--ha-space-2, 8px); }
     .chart { display: flex; flex-direction: column; gap: 4px; }
     .bars { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 3px; height: 96px; align-items: end;
