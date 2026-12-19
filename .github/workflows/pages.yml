@@ -3,9 +3,17 @@ name: Live demo
 # Builds the live demo (demo/ + dist/cache-stats-card.js, made-up sample data) and publishes it on GitHub Pages.
 # A ready-built copy of the demo is in docs/demo/ (open docs/demo/index.html through a local web server).
 # Runs when the card or the demo changes on main, weekly (the sample dates are relative to the build date), and by hand.
+# Pull requests only build the demo (no publish), so action updates are tested before they reach main.
 on:
   push:
     branches: [main]
+    paths:
+      - "demo/**"
+      - "dist/**"
+      - "docs/images/icon-*.png"
+      - "scripts/build_demo.py"
+      - ".github/workflows/pages.yml"
+  pull_request:
     paths:
       - "demo/**"
       - "dist/**"
@@ -22,7 +30,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
+  group: ${{ github.event_name == 'pull_request' && format('pages-pr-{0}', github.ref) || 'pages' }}
   cancel-in-progress: false
 
 jobs:
@@ -45,6 +53,7 @@ jobs:
 
   deploy:
     needs: build
+    if: ${{ github.event_name != 'pull_request' && !github.event.repository.private }}
     runs-on: ubuntu-latest
     environment:
       name: github-pages
