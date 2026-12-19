@@ -68,7 +68,7 @@ url: /local/cache-stats-card.js?v=0.3.1
 type: module
 ```
 
-## What the card shows
+## What you get
 
 - **Profile:** the account name, total finds, souvenirs, favourite points, hides and the favourite points other
   geocachers gave to your hides ("Favorites received", only shown when you have hides).
@@ -199,7 +199,7 @@ fall back to English.
 `src/cache-stats-card.js`: copy the `en` block, translate it, add the language to `LANGUAGES` in
 `scripts/check_i18n.py` and to the `language` options, run `python3 scripts/build.py` and open a pull request.
 
-## Demo and development
+## Development
 
 The [live demo](https://the-cyberspace.github.io/cache-stats-card/) runs the card outside Home Assistant with a small
 fake `hass` object and made-up sample data. It is built from `demo/` and `dist/cache-stats-card.js` by
@@ -212,18 +212,18 @@ The source is `src/cache-stats-card.js`. Run `python3 scripts/build.py` to copy 
 the translations and that the card loads nothing itself. Releases are built by GitHub Actions from a `vX.Y.Z` tag and
 include `cache-stats-card.js` as a release asset.
 
-## Not affiliated
-
-This is an independent project. It is not made, endorsed or supported by Geocaching HQ or the Home Assistant project.
-[Geocaching](https://www.geocaching.com/)® is a registered trademark of Groundspeak, Inc. DBA Geocaching; the name is
-used only to say which integration the card works with. The card uses no Geocaching logos or cache type icons. See
-[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
-
 ## Support this project
 
 ⭐ If this project is useful to you, please give it a star on GitHub. It helps other Home Assistant users find it,
 and it keeps me motivated to keep improving it. Bug reports, ideas and pull requests are just as
 welcome: open an issue or a discussion.
+
+## Trademarks
+
+This is an independent project. It is not made, endorsed or supported by Geocaching HQ or the Home Assistant project.
+[Geocaching](https://www.geocaching.com/)® is a registered trademark of Groundspeak, Inc. DBA Geocaching; the name is
+used only to say which integration the card works with. The card uses no Geocaching logos or cache type icons. See
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## Licence
 
