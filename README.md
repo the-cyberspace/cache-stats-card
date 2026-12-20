@@ -225,6 +225,14 @@ This is an independent project. It is not made, endorsed or supported by Geocach
 used only to say which integration the card works with. The card uses no Geocaching logos or cache type icons. See
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
+## Contributing
+
+Bug reports, ideas, translations and pull requests are welcome. Please read the short
+[contributing guide](https://github.com/the-cyberspace/.github/blob/main/CONTRIBUTING.md) first.
+
+This project builds on other open source projects and open data. You can find them in
+[Why open source](https://the-cyberspace.github.io/open-koppelingen/en/open-source/).
+
 ## Licence
 
 MIT, see [LICENSE](LICENSE).
