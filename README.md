@@ -5,7 +5,8 @@
   <img src="docs/images/icon-light.png" alt="Cache stats card icon: a dotted trail leading to a box, inside a card frame" width="96">
 </picture>
 
-[![Marketplace: custom repository](https://img.shields.io/badge/Marketplace-custom%20repository-41BDF5)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=the-cyberspace&repository=cache-stats-card&category=plugin)
+<!-- Marketplace badge: change it to [![Marketplace: available](https://img.shields.io/badge/Marketplace-available-41BDF5)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=the-cyberspace&repository=cache-stats-card&category=plugin) once hacs/default pull request 16941 is merged. -->
+[![Marketplace: pending approval](https://img.shields.io/badge/Marketplace-pending%20approval-orange)](https://github.com/hacs/default/pull/16941)
 [![Latest release](https://img.shields.io/github/v/release/the-cyberspace/cache-stats-card?label=release)](https://github.com/the-cyberspace/cache-stats-card/releases/latest)
 [![Minimum Home Assistant version (from hacs.json)](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fthe-cyberspace%2Fcache-stats-card%2Fmain%2Fhacs.json&query=%24.homeassistant&label=Home%20Assistant&prefix=%E2%89%A5%20&color=41BDF5&logo=homeassistant&logoColor=white)](https://github.com/the-cyberspace/cache-stats-card/blob/main/hacs.json)
 [![Validate workflow status](https://img.shields.io/github/actions/workflow/status/the-cyberspace/cache-stats-card/validate.yml?branch=main&label=validate)](https://github.com/the-cyberspace/cache-stats-card/actions/workflows/validate.yml)
