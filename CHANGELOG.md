@@ -1,7 +1,11 @@
 # Changelog
 
-## Unreleased
+## 0.3.2 (2026-12-22)
 
+- Compatible with Home Assistant 2027.1: the card editor, the card picker and configuration errors read the UI
+  language from `<html lang>` (set by Home Assistant) instead of looking up the `hass` object in the page, which
+  Home Assistant 2027.1 asks custom cards not to do. Nothing changes in how the card looks or works.
+- README: the example resource URL for a manual installation uses the current version (`?v=0.3.2`).
 - Accessibility: the milestone progress bar has a name for screen readers, and the small labels on the tiles
   (totals and periods) have enough contrast (at least 4.5:1) in the default light and dark theme.
 - Live demo: room for the cards is kept while the demo loads, so the page no longer jumps (layout shift).
