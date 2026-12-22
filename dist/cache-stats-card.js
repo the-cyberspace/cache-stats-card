@@ -151,11 +151,9 @@
   };
   const lang = (hass, config) => {
     const pick = (x) => (x ? String(x).toLowerCase().split(/[-_]/)[0] : "");
-    // the visual editor calls computeLabel without hass: then use the hass object of the page
-    if (!hass || !hass.locale) {
-      const page = document.querySelector("home-assistant");
-      if (page && page.hass) hass = page.hass;
-    }
+    // the visual editor calls computeLabel without hass: then use the page language (HA sets <html lang>;
+    // HA 2027.1 no longer wants hass to be read from DOM elements)
+    if (!hass || !hass.locale) hass = { language: document.documentElement.lang || navigator.language };
     for (const c of [config && config.language, hass && hass.locale && hass.locale.language, hass && hass.language, navigator.language]) {
       if (I18N[pick(c)]) return pick(c);
     }
