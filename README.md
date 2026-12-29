@@ -65,7 +65,7 @@ The card needs the **Geocaching integration** of Home Assistant: set that up fir
    so browsers load the new file:
 
 ```yaml
-url: /local/cache-stats-card.js?v=0.3.2
+url: /local/cache-stats-card.js?v=0.3.3
 type: module
 ```
 
@@ -142,7 +142,8 @@ full years:
    `finds_*_entity`.
 2. **Long-term statistics:** the Total finds sensor has no state class, so Home Assistant keeps no long-term statistics
    of it. A template sensor with `state_class: total_increasing` (or `measurement`) that copies the total does get
-   them; set it as `history_entity` and the card reads its daily maximum for up to a year.
+   them; set it as `history_entity` and the card reads one value per day for up to a year (the daily maximum
+   for `measurement`, the value at the end of the day for `total_increasing`).
 
 ```yaml
 template:

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.3 (unreleased)
+
+- Long-term statistics now also work for a `history_entity` with `state_class: total_increasing` (the README
+  example). The card asked only for the daily `max`, which Home Assistant stores for `measurement` sensors only,
+  so it quietly fell back to the recorder history (10 days by default). It now asks for `max` and `state` and uses
+  the state at the end of each day when there is no maximum. Thanks to frenck for spotting this in the review.
+- README: the long-term statistics section explains which value is read per state class; the example resource URL
+  uses `?v=0.3.3`.
+
 ## 0.3.2 (2026-12-22)
 
 - Compatible with Home Assistant 2027.1: the card editor, the card picker and configuration errors read the UI

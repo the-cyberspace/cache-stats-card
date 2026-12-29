@@ -8,7 +8,7 @@
  * Not affiliated with or endorsed by Geocaching HQ. MIT licence. No third-party code.
  */
 (() => {
-  const CSC_VERSION = "0.3.2";
+  const CSC_VERSION = "0.3.3";
   const TAG = "cache-stats-card";
   if (customElements.get(TAG)) return;
 
@@ -343,10 +343,12 @@
       const iso = new Date(start).toISOString();
       const pts = [];
       try {
-        const st = await hass.callWS({ type: "recorder/statistics_during_period", start_time: iso, statistic_ids: [src], period: "day", types: ["max"] });
+        const st = await hass.callWS({ type: "recorder/statistics_during_period", start_time: iso, statistic_ids: [src], period: "day", types: ["max", "state"] });
         for (const r of (st && st[src]) || []) {
           const end = typeof r.end === "number" ? r.end : Date.parse(r.end);
-          if (r.max !== null && r.max !== undefined && Number.isFinite(end)) pts.push([end - 1, Number(r.max)]);
+          // measurement sensors have max, total/total_increasing sensors only state and sum
+          const v = r.max !== null && r.max !== undefined ? r.max : r.state;
+          if (v !== null && v !== undefined && Number.isFinite(Number(v)) && Number.isFinite(end)) pts.push([end - 1, Number(v)]);
         }
       } catch (e) { /* no statistics for this sensor */ }
       try {
