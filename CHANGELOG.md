@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.3.3 (unreleased)
+## 0.3.3 (2026-12-29)
 
 - Long-term statistics now also work for a `history_entity` with `state_class: total_increasing` (the README
   example). The card asked only for the daily `max`, which Home Assistant stores for `measurement` sensors only,
